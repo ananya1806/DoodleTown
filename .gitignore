@@ -1,0 +1,9 @@
+node_modules
+.next
+uploads
+.env
+*.tsbuildinfo
+.DS_Store
+# eval run snapshots; latest.md/latest.json are kept
+evals/results/20*.json
+evals/results/*mock*

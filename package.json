@@ -1,0 +1,25 @@
+{
+  "name": "doodle-town",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "evals"
+  ],
+  "scripts": {
+    "infra:up": "docker compose -f infra/docker-compose.yml up -d",
+    "infra:down": "docker compose -f infra/docker-compose.yml down",
+    "dev": "concurrently -n server,worker,web -c blue,magenta,green \"npm run dev -w apps/server\" \"npm run dev -w apps/worker\" \"npm run dev -w apps/web\"",
+    "typecheck": "npm run typecheck -ws --if-present",
+    "test:integration": "for f in tests/integration/phase*.mjs; do echo \"== $f\"; node --import tsx \"$f\" || exit 1; done",
+    "eval": "npm run eval -w evals --",
+    "eval:guard": "npm run guard -w evals",
+    "ai:check": "npm run check -w evals",
+    "test:unit": "npx tsx tests/unit/sound.test.ts && npx tsx tests/unit/creatures.test.ts"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0",
+    "typescript": "^5.6.0"
+  }
+}

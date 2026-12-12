@@ -1,0 +1,1 @@
+{"name":"@doodle/ai","version":"0.0.0","private":true,"type":"module","main":"src/index.ts","scripts":{"typecheck":"tsc -p ."},"dependencies":{"@anthropic-ai/sdk":"latest","@doodle/shared":"*","@google/genai":"^3.7.0","zod":"^3.23.8"}}

@@ -1,0 +1,70 @@
+:root { --paper: #fffaf0; --ink: #2b2118; --accent: #d9622b; --line: #e4d8bd; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink);
+  font-family: "Trebuchet MS", "Comic Sans MS", system-ui, sans-serif; }
+a { color: var(--accent); }
+button { font: inherit; cursor: pointer; border: 2px solid var(--ink); background: #fff; color: var(--ink);
+  border-radius: 10px; padding: 6px 14px; }
+button.primary { background: var(--accent); color: #fff; border-color: var(--ink); }
+button:disabled { opacity: .5; cursor: default; }
+input { font: inherit; border: 2px solid var(--ink); border-radius: 10px; padding: 6px 10px; background: #fff; }
+.page { max-width: 720px; margin: 0 auto; padding: 32px 20px; }
+.card { border: 2px solid var(--ink); border-radius: 14px; padding: 14px 16px; background: #fff; margin: 10px 0; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.spacer { flex: 1; }
+.muted { opacity: .65; font-size: .9em; }
+.error { color: #b3261e; }
+.topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 5; display: flex; gap: 12px; align-items: center;
+  padding: 8px 14px; background: rgba(255,250,240,.92); border-bottom: 2px solid var(--ink); }
+.mapwrap { position: fixed; inset: 0; padding-top: 52px; }
+.mapwrap > div { width: 100%; height: 100%; }
+.overlay { position: fixed; inset: 0; z-index: 10; background: rgba(43,33,24,.5); display: grid; place-items: center; padding: 12px; }
+.modal { background: var(--paper); border: 3px solid var(--ink); border-radius: 16px; padding: 16px; max-width: 580px; width: 100%; }
+.modal canvas { width: 100%; max-width: 512px; border: 2px solid var(--ink); border-radius: 10px;
+  background: var(--paper); touch-action: none; cursor: crosshair; display: block; margin: 10px auto; }
+.swatch { width: 28px; height: 28px; border-radius: 50%; padding: 0; border: 2px solid var(--ink); }
+.swatch.on { outline: 3px solid var(--accent); outline-offset: 2px; }
+.resident { position: fixed; right: 16px; bottom: 16px; top: 68px; z-index: 6; width: 340px; overflow-y: auto; }
+.resident > img { max-height: 160px; object-fit: contain; background: var(--paper); }
+.resident img { width: 100%; border-radius: 10px; border: 2px solid var(--ink); }
+.chip { display: inline-block; border: 1.5px solid var(--ink); border-radius: 99px; padding: 1px 10px; margin: 2px 4px 2px 0; font-size: .85em; }
+.chat { border-top: 2px dashed var(--line); margin-top: 8px; padding-top: 8px; }
+.chatlog { max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+.bubble { padding: 6px 10px; border-radius: 12px; border: 1.5px solid var(--ink); max-width: 85%; white-space: pre-wrap; }
+.bubble.user { align-self: flex-end; background: #fde7d9; }
+.bubble.assistant { align-self: flex-start; background: #fff; }
+button.tiny { padding: 1px 8px; font-size: .8em; margin-left: 8px; }
+.mayor { position: fixed; top: 60px; left: 50%; transform: translateX(-50%); z-index: 4; max-width: min(760px, calc(100% - 380px));
+  background: #fff4c2; border: 2px solid var(--ink); border-radius: 12px; padding: 6px 12px; font-size: .92em; box-shadow: 3px 3px 0 var(--ink); }
+.toast { position: fixed; left: 16px; bottom: 16px; z-index: 7; max-width: 340px; box-shadow: 3px 3px 0 var(--ink); }
+.badge { background: #fff4c2; border: 1.5px solid var(--ink); border-radius: 10px; padding: 4px 8px; font-size: .9em; }
+
+/* ---- The Daily Doodle Gazette ---- */
+.paper { max-width: 900px; margin: 24px auto; padding: 28px 32px; background: #fbf7ea; border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink); font-family: Georgia, "Times New Roman", serif; }
+.masthead { text-align: center; border-bottom: 4px double var(--ink); padding-bottom: 8px; }
+.masthead h1 { font-family: "Trebuchet MS", "Comic Sans MS", sans-serif; font-size: clamp(28px, 6vw, 52px); margin: 0; letter-spacing: 1px; }
+.dateline { display: flex; justify-content: space-between; border-bottom: 1px solid var(--ink); padding: 4px 0; font-size: .85em; text-transform: uppercase; letter-spacing: 1px; }
+.headline { font-size: clamp(24px, 4.5vw, 40px); line-height: 1.1; margin: 18px 0 14px; text-align: center; }
+.columns { columns: 2 260px; column-gap: 28px; column-rule: 1px solid var(--line); }
+.story { break-inside: avoid; margin-bottom: 18px; }
+.story h3 { margin: 0 0 4px; font-size: 1.15em; }
+.story p { margin: 0; line-height: 1.45; }
+.story:first-child p::first-letter { float: left; font-size: 2.6em; line-height: .9; padding-right: 4px; font-weight: bold; }
+.opinion { margin-top: 10px; border: 2px dashed var(--ink); padding: 12px 16px; background: #fff; }
+.opinion small { text-transform: uppercase; letter-spacing: 1px; opacity: .7; }
+.archive { max-width: 900px; margin: 0 auto 40px; padding: 0 8px; font-size: .9em; }
+.archive a { margin-right: 12px; }
+.guide { max-width: 512px; margin: 10px auto 0; }
+.guide img { display: block; width: 100%; aspect-ratio: 512 / 40; border: 2px dashed var(--accent); border-bottom: none;
+  border-radius: 10px 10px 0 0; background: var(--paper); }
+.guide + canvas { border-top-left-radius: 0; border-top-right-radius: 0; }
+.guide span { display: block; font-size: .8em; text-align: center; }
+/* creature lab */
+.slots { display: flex; gap: 8px; margin: 8px 0; }
+.slot { flex: 1; border: 2px solid var(--ink); border-radius: 10px; padding: 6px 8px; background: #fff; font-size: .9em; }
+.slot.done { background: #e6f4e1; } .slot.drawing { background: #fff4c2; }
+.reveal { display: grid; grid-template-columns: minmax(160px, 240px) 1fr; gap: 16px; align-items: start; }
+.reveal img { width: 100%; border: 2px solid var(--ink); border-radius: 10px; background: var(--paper); }
+.encyclopedia { font-family: Georgia, serif; }
+.encyclopedia h2 { margin: 0; } .encyclopedia .species { font-style: italic; opacity: .75; }

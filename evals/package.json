@@ -1,0 +1,22 @@
+{
+  "name": "@doodle/evals",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "tsx generate.ts",
+    "guard": "tsx guard.test.ts",
+    "eval": "tsx --env-file=../.env run.ts",
+    "typecheck": "tsc -p .",
+    "check": "tsx --env-file=../.env check.ts"
+  },
+  "dependencies": {
+    "@doodle/ai": "*",
+    "@doodle/shared": "*",
+    "sharp": "^0.33.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0"
+  }
+}

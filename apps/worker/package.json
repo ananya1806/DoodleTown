@@ -1,0 +1,24 @@
+{
+  "name": "@doodle/worker",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file=../../.env src/index.ts",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@doodle/ai": "*",
+    "@doodle/shared": "*",
+    "@socket.io/redis-emitter": "^5.1.0",
+    "bullmq": "^5.30.0",
+    "ioredis": "^5.4.0",
+    "pg": "^8.13.0",
+    "sharp": "^0.33.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.11.0",
+    "tsx": "^4.19.0"
+  }
+}
