@@ -6,6 +6,8 @@ building play its own little tune. Draw strange creatures with friends, one secr
 
 Everything happens live: when someone builds on Main Street, everyone sees it appear.
 
+**Live demo: https://doodle-town.duckdns.org**
+
 ## Features
 
 - **Draw a building, get a resident.** A vision model reads your drawing and an AI writes the building's name, kind and
@@ -178,6 +180,15 @@ threshold is calibrated against test shapes in `tests/unit/sound.test.ts`.
 - Each creature wanders near a home building along a path computed from its id and the current time, so every browser
   draws the same walk without the server sending positions. Its birth makes the Gazette, and residents notice it when
   it wanders past during a chat.
+
+### Deployment
+The live demo runs on two free Oracle Cloud servers (1 CPU, 1 GB each), set up from `deploy/`:
+- **Database server:** Postgres + pgvector and Redis in Docker (`deploy/docker-compose.db.yml`), reachable only on the
+  private network, with Redis persistence so queued AI jobs survive restarts.
+- **App server:** the web app, API and worker as systemd services (`deploy/doodletown@.service`), behind Caddy for
+  automatic HTTPS (`deploy/Caddyfile`). The web app is built ahead of time, since 1 GB is too little for `next build`.
+- Production settings: `WEB_ORIGIN` and `NEXT_PUBLIC_SOCKET_URL` set to the public URL (cookies become HTTPS-only),
+  and the dev-only `ALLOW_MANUAL_NEWS` / raised `GUESTS_PER_HOUR` left unset.
 
 ### Dev settings
 - `ALLOW_MANUAL_NEWS=1` lets anyone print a Main Street edition or call a new challenge. Leave it unset in production.

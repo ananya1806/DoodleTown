@@ -50,7 +50,10 @@ app.post("/auth/guest", h(async (req, res) => {
   if (bad) throw new HttpError(400, bad);
   const name = body.displayName ?? `Guest ${crypto.randomInt(1000, 9999)}`;
   const { rows } = await pool.query("INSERT INTO users (display_name) VALUES ($1) RETURNING id, display_name, is_guest", [name]);
-  res.cookie(COOKIE, rows[0].id, { httpOnly: true, sameSite: "lax", signed: true, maxAge: 365 * 24 * 3600 * 1000 });
+  res.cookie(COOKIE, rows[0].id, {
+    httpOnly: true, sameSite: "lax", signed: true, maxAge: 365 * 24 * 3600 * 1000,
+    secure: (process.env.WEB_ORIGIN ?? "").startsWith("https://"), // HTTPS-only once deployed behind TLS
+  });
   res.json({ id: rows[0].id, displayName: rows[0].display_name, isGuest: rows[0].is_guest });
 }));
 

@@ -1,0 +1,18 @@
+# systemd unit, one instance per app: doodletown@server, doodletown@worker, doodletown@web
+[Unit]
+Description=Doodle Town %i
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/DoodleTown/apps/%i
+Environment=NODE_ENV=production
+EnvironmentFile=/home/ubuntu/DoodleTown/.env
+ExecStart=/usr/bin/npm start
+Restart=always
+RestartSec=5
+MemoryMax=450M
+
+[Install]
+WantedBy=multi-user.target

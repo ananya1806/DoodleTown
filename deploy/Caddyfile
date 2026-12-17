@@ -1,0 +1,7 @@
+# App server: HTTPS (automatic Let's Encrypt) in front of the web app and the realtime API.
+{$SITE_DOMAIN} {
+	encode zstd gzip
+	@socket path /socket.io/*
+	reverse_proxy @socket localhost:4000
+	reverse_proxy localhost:3000
+}
