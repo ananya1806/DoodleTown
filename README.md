@@ -8,6 +8,15 @@ Everything happens live: when someone builds on Main Street, everyone sees it ap
 
 **Live demo: https://doodle-town.duckdns.org**
 
+![Main Street with two buildings, a wandering creature, its encyclopedia entry and the Mayor's challenge](docs/screenshots/town.webp)
+
+<p align="center">
+  <img src="docs/screenshots/chat-flora.png" width="300" alt="Chatting with Flora in The Violet Vine Cottage">
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/chat-gertrude.png" width="300" alt="Chatting with Gertrude in The Porcelain Pod">
+</p>
+<p align="center"><em>Each drawing gets a name, a resident with a personality, and its own tune.</em></p>
+
 ## Features
 
 - **Draw a building, get a resident.** A vision model reads your drawing and an AI writes the building's name, kind and
