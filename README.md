@@ -17,6 +17,11 @@ Everything happens live: when someone builds on Main Street, everyone sees it ap
 </p>
 <p align="center"><em>Each drawing gets a name, a resident with a personality, and its own tune.</em></p>
 
+<p align="center">
+  <img src="docs/screenshots/creature-lab.png" width="620" alt="The Creature lab: a party creature in progress and an entry in The Encyclopedia Doodlannica">
+</p>
+<p align="center"><em>The Creature lab: three artists draw head, body and legs blind, and the AI writes its encyclopedia entry.</em></p>
+
 ## Features
 
 - **Draw a building, get a resident.** A vision model reads your drawing and an AI writes the building's name, kind and
