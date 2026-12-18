@@ -51,11 +51,19 @@ const g = () => (gemini ??= new GoogleGenAI({
 // Thinking makes Flash slower and eats the output budget; these tasks are short. Dropped automatically if a model rejects it.
 let thinkingSupported = true;
 
-const overloaded = (e: any) => [500, 503].includes(e?.status ?? e?.code) || /UNAVAILABLE|overloaded|high demand/i.test(String(e?.message));
+const overloaded = (e: any) =>
+  [500, 503, 504].includes(e?.status ?? e?.code) || /UNAVAILABLE|overloaded|high demand|DEADLINE_EXCEEDED/i.test(String(e?.message));
 
 // A model that just failed as overloaded is skipped for a while, so every call doesn't pay for the retries again.
 const downUntil = new Map<string, number>();
 const SKIP_MS = 10 * 60_000;
+
+/** Next midnight in America/Los_Angeles, when Gemini's free daily quotas reset. */
+function nextPacificMidnight(now = new Date()): number {
+  const la = new Date(now.toLocaleString("en-US", { timeZone: "America/Los_Angeles" }));
+  const msToMidnight = (24 * 3600 - (la.getHours() * 3600 + la.getMinutes() * 60 + la.getSeconds())) * 1000;
+  return now.getTime() + msToMidnight + 60_000;
+}
 
 /** Primary model for the tier, then its fallbacks (unless the model was pinned in .env). */
 async function withModels<T>(tier: Tier, fn: (model: string) => Promise<T>): Promise<T> {
@@ -66,6 +74,13 @@ async function withModels<T>(tier: Tier, fn: (model: string) => Promise<T>): Pro
   for (let i = 0; ; i++) {
     try { return await withRetries(() => fn(models[i]), i < models.length - 1 ? 2 : 4); }
     catch (e) {
+      // Free-tier daily quotas are per model: a spent model sits out until the reset, and the next one takes over.
+      if (e instanceof QuotaError) {
+        downUntil.set(models[i], nextPacificMidnight());
+        if (i === models.length - 1) throw e;
+        console.warn(`[ai] ${models[i]} daily quota used up, using ${models[i + 1]} until the reset`);
+        continue;
+      }
       if (!overloaded(e) || i === models.length - 1) throw e;
       downUntil.set(models[i], Date.now() + SKIP_MS);
       console.warn(`[ai] ${models[i]} overloaded, using ${models[i + 1]} for the next ${SKIP_MS / 60_000} min`);
